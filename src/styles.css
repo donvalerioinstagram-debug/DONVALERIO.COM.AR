@@ -2180,3 +2180,14 @@ img, svg, video { max-width: 100%; height: auto; }
   .nv-hero-card { transform: none; }
   .nv-gorro--sm { display: none; }
 }
+
+/* Link "Sorteo Navidad" en el menú */
+.nav a.nav-navidad { color: #d40f0f; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.nav a.nav-navidad::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #d40f0f; box-shadow: 0 0 0 3px #d40f0f22; }
+.nav a.nav-navidad:hover, .nav a.nav-navidad.active { color: #d40f0f; border-color: #d40f0f; }
+
+/* Gorro sobre "que" */
+.nv-hero h1 { line-height: 1.24; }
+.nv-gorro--que { width: 1.2em; top: -.36em; right: -.36em; transform: rotate(14deg); }
+.nav a.nav-navidad { white-space: nowrap; }
+@media (max-width: 640px) { .nav a.nav-navidad { order: -1; } }

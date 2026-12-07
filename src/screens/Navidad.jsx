@@ -237,7 +237,7 @@ function Navidad({ go }) {
         <div className="container nv-hero-grid">
           <div>
             <div className="hero-eyebrow nv-eyebrow">Navidad 2026 · Instagram @{IG}</div>
-            <h1>Regalos que <span className="nv-hat-wrap"><em>trabajan.</em><Gorro /></span></h1>
+            <h1>Regalos <span className="nv-hat-wrap nv-hat-wrap--que">que<Gorro className="nv-gorro--que" /></span> <em>trabajan.</em></h1>
             <div className="nv-hero-cinta"><Cinta>Sorteo + concurso navideño</Cinta></div>
             <p className="nv-lede">
               Esta Navidad tenemos dos acciones y dos ganadores: el <b>sorteo de una batidora B20</b> entre

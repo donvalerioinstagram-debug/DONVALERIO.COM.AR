@@ -87,6 +87,7 @@ function Topbar({ currentScreen, go, cartCount, cartBump, openCart }) {
           <a onClick={() => goToSection(go, currentScreen, 'nosotros')}>Nosotros</a>
           <a onClick={() => goToSection(go, currentScreen, 'garantia')}>Garantía</a>
           <a onClick={() => goToSection(go, currentScreen, 'contacto')}>Contacto</a>
+          <a className={`nav-navidad ${currentScreen === 'navidad' ? 'active' : ''}`} onClick={() => go('navidad')}>Sorteo Navidad</a>
         </nav>
         <div className="topbar-actions">
           <div className="search">
