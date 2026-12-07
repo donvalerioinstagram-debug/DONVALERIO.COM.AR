@@ -2142,3 +2142,41 @@ img, svg, video { max-width: 100%; height: auto; }
   .nv-date { border-right: 0; }
   .nv-hero .btn-lg { width: 100%; }
 }
+
+/* --- Navidad: detalles de los flyers (cinta roja, gorro, fotos) --- */
+.nv { --nv-red: #d40f0f; }
+.nv-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .22; pointer-events: none; }
+.nv-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink-brand) 35%, #30424fcc 100%); pointer-events: none; }
+.nv-hero::before { z-index: 1; }
+.nv-hero-grid { z-index: 2; }
+.nv-hat-wrap { position: relative; display: inline-block; }
+.nv-gorro { position: absolute; width: .95em; top: -.48em; right: -.38em; transform: rotate(14deg); filter: drop-shadow(0 4px 6px #0003); }
+.nv-gorro--sm { width: 1.15em; top: -.62em; right: -.55em; }
+.nv-hero h1 { margin-bottom: 22px; }
+.nv-hero-cinta { margin: 0 0 28px; }
+.nv-cinta { display: inline-block; background: var(--nv-red); color: #fff; font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; padding: 8px 16px; box-shadow: 0 6px 16px #d40f0f33; }
+.nv-cinta--tilt { transform: rotate(-3deg); }
+.nv-hero-card { padding: 14px; transform: rotate(1.5deg); box-shadow: 0 25px 60px #0006; }
+.nv-hero-card img.nv-hero-photo { height: auto; aspect-ratio: 4 / 5; object-fit: cover; max-height: 440px; }
+.nv-pill { background: #fde7e7; color: var(--nv-red); }
+.nv-card { border-top-color: var(--nv-red); }
+.nv-tag { color: var(--nv-red); background: #fde7e7; }
+.nv-head--row { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+.nv-flyer-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.nv-flyer-group .nv-cinta { margin-bottom: 14px; font-size: 12px; }
+.nv-flyers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.nv-flyer { display: block; overflow: hidden; border: 1px solid var(--line); }
+.nv-flyer img { width: 100%; display: block; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .3s; }
+.nv-flyer:hover img { transform: scale(1.03); }
+.nv-voucher { grid-template-columns: 340px 1fr; align-items: center; }
+.nv-voucher-flyer { width: 100%; display: block; transform: rotate(-2deg); box-shadow: 0 18px 40px #30424f33; }
+.nv-voucher-list { margin-top: 28px; }
+@media (max-width: 900px) {
+  .nv-flyer-groups { grid-template-columns: 1fr; }
+  .nv-voucher { grid-template-columns: 1fr; }
+  .nv-voucher-flyer { max-width: 320px; }
+}
+@media (max-width: 640px) {
+  .nv-hero-card { transform: none; }
+  .nv-gorro--sm { display: none; }
+}

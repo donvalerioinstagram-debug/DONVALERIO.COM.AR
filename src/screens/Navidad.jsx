@@ -17,7 +17,33 @@ const WA = (msg) => `https://wa.me/5493416650190?text=${encodeURIComponent(msg)}
    y agregar una línea acá, por ejemplo:
    { src: '/assets/navidad/flyer-sorteo.jpg', alt: 'Flyer del sorteo B20' },
    Si la lista está vacía, la sección no se muestra. */
-const FLYERS = [];
+const FLYERS = [
+  { grupo: 'Sorteo B20', items: [
+    { src: '/assets/navidad/flyer-sorteo-portada.webp', alt: 'Sorteo navideño Don Valerio: premios increíbles' },
+    { src: '/assets/navidad/flyer-sorteo-b20.webp', alt: '¡Ganate una batidora! Una B20 bajo el árbol' },
+  ] },
+  { grupo: 'Concurso', items: [
+    { src: '/assets/navidad/flyer-concurso-portada.webp', alt: 'Sorteo navideño Don Valerio: concurso' },
+    { src: '/assets/navidad/flyer-concurso-voucher.webp', alt: 'Participá del concurso: voucher de USD 650' },
+  ] },
+];
+
+/* Gorro de Papá Noel (dibujo propio, en SVG) */
+function Gorro({ className = '' }) {
+  return (
+    <svg className={`nv-gorro ${className}`} viewBox="0 0 120 90" aria-hidden="true">
+      <path d="M14 66 C 22 30, 52 6, 84 12 C 100 15, 110 30, 108 52 C 100 40, 90 34, 80 36 C 70 40, 62 54, 58 66 Z" fill="#d40f0f"/>
+      <path d="M84 12 C 96 16, 106 30, 108 52 C 102 42, 94 37, 86 37 C 92 30, 92 20, 84 12 Z" fill="#a30a0a" opacity=".55"/>
+      <rect x="6" y="60" width="62" height="17" rx="8.5" fill="#fff"/>
+      <circle cx="108" cy="58" r="10" fill="#fff"/>
+    </svg>
+  );
+}
+
+/* Etiqueta roja inclinada, como en los flyers */
+function Cinta({ children, tilt = true }) {
+  return <span className={`nv-cinta ${tilt ? 'nv-cinta--tilt' : ''}`}>{children}</span>;
+}
 
 const ORGANIZADOR = {
   razon: 'DON VALERIO EQUIPAMIENTOS SAS',
@@ -207,10 +233,12 @@ function Navidad({ go }) {
     <div className="nv">
       {/* ---------- HERO ---------- */}
       <section className="nv-hero">
+        <img className="nv-hero-bg" src="/assets/navidad/hero-bg.jpg" alt="" aria-hidden="true" />
         <div className="container nv-hero-grid">
           <div>
             <div className="hero-eyebrow nv-eyebrow">Navidad 2026 · Instagram @{IG}</div>
-            <h1>Regalos que <em>trabajan.</em></h1>
+            <h1>Regalos que <span className="nv-hat-wrap"><em>trabajan.</em><Gorro /></span></h1>
+            <div className="nv-hero-cinta"><Cinta>Sorteo + concurso navideño</Cinta></div>
             <p className="nv-lede">
               Esta Navidad tenemos dos acciones y dos ganadores: el <b>sorteo de una batidora B20</b> entre
               nuestros seguidores y el concurso de <b>la panadería más navideña</b>, con un voucher de USD 650.
@@ -223,7 +251,7 @@ function Navidad({ go }) {
           </div>
           <div className="nv-hero-card">
             <div className="nv-hero-card-top"><span>Premio del sorteo</span><span className="nv-pill">Sorteo 21/12</span></div>
-            <img src="/assets/products/B20-V.webp" alt="Batidora planetaria Don Valerio B20-V de 20 litros" />
+            <img className="nv-hero-photo" src="/assets/navidad/flyer-sorteo-b20.webp" alt="Batidora planetaria Don Valerio B20-V: una B20 bajo el árbol" />
             <div className="nv-hero-card-bottom">
               <div><strong>B20-V</strong><small>Batidora planetaria · 20 litros</small></div>
               <a className="nv-link" onClick={() => go('product', { sku: 'B20-V' })}>Ver ficha →</a>
@@ -233,15 +261,31 @@ function Navidad({ go }) {
       </section>
 
       {/* ---------- FLYERS ---------- */}
-      {FLYERS.length > 0 && (
-        <section className="section nv-flyers-sec">
-          <div className="container">
-            <div className="nv-flyers">
-              {FLYERS.map((f, i) => <img key={i} src={f.src} alt={f.alt} loading="lazy" />)}
+      <section className="section nv-flyers-sec">
+        <div className="container">
+          <div className="nv-head nv-head--row">
+            <div>
+              <span className="nv-kicker">En nuestro Instagram</span>
+              <h2>Así lo vas a ver en el feed.</h2>
             </div>
+            <a className="btn btn-outline" href={IG_URL} target="_blank" rel="noopener noreferrer">Ver las publicaciones →</a>
           </div>
-        </section>
-      )}
+          <div className="nv-flyer-groups">
+            {FLYERS.map(g => (
+              <div key={g.grupo} className="nv-flyer-group">
+                <Cinta tilt={false}>{g.grupo}</Cinta>
+                <div className="nv-flyers">
+                  {g.items.map(f => (
+                    <a key={f.src} href={IG_URL} target="_blank" rel="noopener noreferrer" className="nv-flyer">
+                      <img src={f.src} alt={f.alt} loading="lazy" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ---------- CÓMO PARTICIPAR ---------- */}
       <section className="section">
@@ -253,7 +297,7 @@ function Navidad({ go }) {
           <div className="nv-two">
             <article className="nv-card">
               <span className="nv-tag">Acción 01 · Sorteo</span>
-              <h3>Una B20 bajo el árbol</h3>
+              <h3>Una B20 bajo el <span className="nv-hat-wrap">árbol<Gorro className="nv-gorro--sm" /></span></h3>
               <p className="nv-muted">Para cualquier persona mayor de 18 años que viva en Argentina. No hace falta tener un comercio.</p>
               <Pasos items={[
                 ['Seguí a @' + IG, 'Valen seguidores nuevos y los que ya nos siguen.'],
@@ -284,6 +328,7 @@ function Navidad({ go }) {
       {/* ---------- VOUCHER ---------- */}
       <section className="section nv-surface">
         <div className="container nv-voucher">
+          <img className="nv-voucher-flyer" src="/assets/navidad/flyer-concurso-voucher.webp" alt="Voucher de USD 650 para batidoras y amasadoras seleccionadas" loading="lazy" />
           <div>
             <span className="nv-kicker">Premio del concurso</span>
             <h2>Voucher de <em>USD 650</em></h2>
@@ -291,14 +336,14 @@ function Navidad({ go }) {
               Para comprar uno de estos equipos hasta el 31/01/2027 inclusive. No aplica a otros equipos, no se
               cambia por dinero y no es transferible.
             </p>
-          </div>
-          <div className="nv-voucher-list">
+            <div className="nv-voucher-list">
             {Object.entries(VOUCHER_EQUIPOS).map(([grupo, skus]) => (
               <div key={grupo}>
                 <div className="nv-voucher-g">{grupo}</div>
                 <div className="nv-chips">{skus.map(s => <Equipo key={s} sku={s} go={go} />)}</div>
               </div>
             ))}
+            </div>
           </div>
         </div>
       </section>
