@@ -4,6 +4,7 @@ import { Landing } from './screens/Landing.jsx';
 import { Catalog } from './screens/Catalog.jsx';
 import { Product } from './screens/Product.jsx';
 import { CartDrawer, CartPage } from './screens/Cart.jsx';
+import { Navidad } from './screens/Navidad.jsx';
 import { parsePath, pathFor, applyMeta } from './router.js';
 import { Analytics } from '@vercel/analytics/react';
 import AllianzaVideoPopup from './components/AllianzaVideoPopup.jsx';
@@ -61,7 +62,7 @@ export default function App() {
 
   const { screen, props } = route;
   const cartCount = cart.reduce((s, i) => s + i.qty, 0);
-  const showFooter = ['landing', 'catalog', 'notfound'].includes(screen);
+  const showFooter = ['landing', 'catalog', 'navidad', 'notfound'].includes(screen);
 
   return (
     <div className="app">
@@ -76,6 +77,7 @@ export default function App() {
       <main style={{ flex: 1 }}>
         {screen === 'landing' && <Landing go={go} addToCart={addToCart} />}
         {screen === 'catalog' && <Catalog go={go} addToCart={addToCart} category={props.category} />}
+        {screen === 'navidad' && <Navidad go={go} />}
         {screen === 'product' && <Product go={go} addToCart={addToCart} sku={props.sku} />}
         {screen === 'cart' && (
           <CartPage go={go} cart={cart} updateQty={updateQty} removeItem={removeItem} clearCart={clearCart} />
@@ -104,7 +106,7 @@ export default function App() {
 
       <Analytics />
 
-      <AllianzaVideoPopup hideForDays={0} ctaHref="https://wa.me/5493416650190?text=Hola%2C%20vi%20el%20video%20de%20la%20alianza%20con%20Reemaq%20y%20quiero%20consultar" />
+      {screen !== 'navidad' && <AllianzaVideoPopup hideForDays={0} ctaHref="https://wa.me/5493416650190?text=Hola%2C%20vi%20el%20video%20de%20la%20alianza%20con%20Reemaq%20y%20quiero%20consultar" />}
 
       <CartDrawer
         open={drawerOpen}

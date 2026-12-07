@@ -19,6 +19,7 @@ export const prodBySku = (sku) => PRODUCTS.find(p => p.sku === sku);
 export function pathFor(screen, props = {}) {
   if (screen === 'landing') return '/';
   if (screen === 'cart') return '/presupuesto';
+  if (screen === 'navidad') return '/navidad';
   if (screen === 'catalog') {
     const c = props.category ? catById(props.category) : null;
     return c ? `/${c.slug}` : '/catalogo';
@@ -39,6 +40,7 @@ export function parsePath(pathname) {
   if (parts.length === 0) return { screen: 'landing', props: {} };
   if (parts[0] === 'catalogo') return { screen: 'catalog', props: {} };
   if (parts[0] === 'presupuesto') return { screen: 'cart', props: {} };
+  if (parts[0] === 'navidad' && parts.length === 1) return { screen: 'navidad', props: {} };
 
   const cat = catBySlug(parts[0]);
 
@@ -82,6 +84,10 @@ export function metaFor(screen, props = {}) {
   if (screen === 'catalog') return {
     title: `Catálogo de Equipamiento Gastronómico en Rosario | ${SUF}`,
     desc: 'Batidoras, amasadoras, hornos, sobadoras y cámaras de fermentación. 42 modelos con stock en Rosario y envíos a todo el país.',
+  };
+  if (screen === 'navidad') return {
+    title: `Navidad 2026: sorteo B20 y concurso de panaderías | ${SUF}`,
+    desc: 'Participá por una batidora planetaria B20 y sumá tu panadería al concurso más navideño. Bases y condiciones, fechas y cómo participar.',
   };
   if (screen === 'cart') return {
     title: `Mi presupuesto | ${SUF}`,
