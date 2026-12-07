@@ -32,15 +32,15 @@ const VOUCHER_EQUIPOS = {
 
 const FECHAS = [
   { d: '07/12', h: '12 h', t: 'Arrancan el sorteo y el concurso' },
-  { d: '9 al 21/12', h: 'Cada 2 días', t: 'TOP 5 provisorio del concurso en historias' },
-  { d: '22/12', h: '18 h', t: 'Cierra la inscripción de comercios' },
-  { d: '23/12', h: '18 h', t: 'Cierran el sorteo y la votación' },
-  { d: '23/12', h: 'En vivo', t: 'Sorteo de la B20 y anuncio del comercio ganador' },
+  { d: '9 al 19/12', h: 'Cada 2 días', t: 'TOP 5 provisorio del concurso en historias' },
+  { d: 'Dom 20/12', h: '18 h', t: 'Cierra la inscripción de comercios' },
+  { d: 'Lun 21/12', h: '9 h', t: 'Cierran el sorteo y la votación' },
+  { d: 'Lun 21/12', h: 'Por la mañana · en vivo', t: 'Sorteo de la B20 y anuncio del comercio ganador' },
 ];
 
 const FAQS = [
   ['¿Tengo que tener una panadería para participar por la B20?', 'No. El sorteo es para cualquier persona mayor de 18 años con residencia en Argentina que cumpla los pasos en la publicación oficial.'],
-  ['¿Dónde voto en el concurso?', `Entrá a @${IG}, abrí la destacada NAVIDAD 2026 y tocá el corazón en la historia de tu comercio favorito. Se vota hasta el 23/12 a las 18 h.`],
+  ['¿Dónde voto en el concurso?', `Entrá a @${IG}, abrí la destacada NAVIDAD 2026 y tocá el corazón en la historia de tu comercio favorito. Se vota hasta el lunes 21/12 a las 9 h.`],
   ['¿Votar me inscribe en el sorteo?', 'No. Son dos acciones independientes. Para participar por la B20 tenés que seguir los pasos de la publicación del sorteo.'],
   ['¿El comercio ganador se lleva la B20?', 'No. La B20 es del sorteo. El comercio ganador del concurso recibe un voucher de USD 650 para los equipos habilitados.'],
   ['¿Puedo comentar más de una vez en el sorteo?', 'Sí, con menciones a personas distintas y sin spam. Compartir en historias es opcional y no suma chances.'],
@@ -90,9 +90,9 @@ function Bases() {
 
       <h3>3. Vigencia</h3>
       <p>
-        Ambas Acciones comienzan el 07/12/2026 a las 12 h. El sorteo recibe participaciones hasta el 23/12/2026 a
-        las 18 h. El concurso recibe inscripciones hasta el 22/12/2026 a las 18 h y la votación cierra el
-        23/12/2026 a las 18 h. Todos los horarios corresponden a la hora oficial de Argentina.
+        Ambas Acciones comienzan el 07/12/2026 a las 12 h. El sorteo recibe participaciones hasta el 21/12/2026 a
+        las 9 h. El concurso recibe inscripciones hasta el 20/12/2026 a las 18 h y la votación cierra el
+        21/12/2026 a las 9 h. Todos los horarios corresponden a la hora oficial de Argentina.
       </p>
 
       <h3>4. Sorteo Navidad B20</h3>
@@ -106,7 +106,7 @@ function Bases() {
         publicación en historias es opcional y no suma participaciones.
       </p>
       <p>
-        <b>Selección del ganador.</b> El 23/12/2026, después del cierre, se elegirá al azar un ganador y un
+        <b>Selección del ganador.</b> El 21/12/2026, después del cierre y durante la mañana, se elegirá al azar un ganador y un
         suplente entre la totalidad de los comentarios recibidos, mediante una herramienta de sorteo aleatorio
         y en una transmisión en vivo. Se verificará que el ganador cumpla todos los requisitos; si no los cumple,
         el premio pasa al suplente.
@@ -130,7 +130,7 @@ function Bases() {
       <p>
         <b>Votación.</b> Cada inscripción válida se republica en una historia oficial de @{IG} y se guarda en la
         destacada «NAVIDAD 2026». El público vota con Me gusta en esa historia, desde que se publica hasta el
-        23/12/2026 a las 18 h. Las inscripciones que llegan antes tienen más tiempo para recibir votos. Durante el
+        21/12/2026 a las 9 h. Las inscripciones que llegan antes tienen más tiempo para recibir votos. Durante el
         concurso se publicarán rankings provisorios (TOP 5).
       </p>
       <p>
@@ -151,7 +151,7 @@ function Bases() {
 
       <h3>6. Anuncio, contacto y entrega</h3>
       <p>
-        Los ganadores se anunciarán el 23/12/2026 en la cuenta @{IG}, después de verificar los resultados. Don
+        Los ganadores se anunciarán el 21/12/2026 en la cuenta @{IG}, después de verificar los resultados. Don
         Valerio sólo contactará a los ganadores por mensaje directo desde @{IG}. Cada ganador tiene 72 horas desde
         el contacto para responder y acreditar su identidad; si no lo hace, el premio del sorteo pasa al suplente
         y el del concurso, al comercio que haya quedado en segundo lugar.
@@ -222,7 +222,7 @@ function Navidad({ go }) {
             </div>
           </div>
           <div className="nv-hero-card">
-            <div className="nv-hero-card-top"><span>Premio del sorteo</span><span className="nv-pill">Sorteo 23/12</span></div>
+            <div className="nv-hero-card-top"><span>Premio del sorteo</span><span className="nv-pill">Sorteo 21/12</span></div>
             <img src="/assets/products/B20-V.webp" alt="Batidora planetaria Don Valerio B20-V de 20 litros" />
             <div className="nv-hero-card-bottom">
               <div><strong>B20-V</strong><small>Batidora planetaria · 20 litros</small></div>
@@ -259,7 +259,7 @@ function Navidad({ go }) {
                 ['Seguí a @' + IG, 'Valen seguidores nuevos y los que ya nos siguen.'],
                 ['Dale Me gusta a la publicación del sorteo', null],
                 ['Comentá qué elaborás o te gustaría elaborar', 'Y mencioná a una persona del rubro. Podés comentar otra vez mencionando a alguien distinto.'],
-                ['Tenés tiempo hasta el 23/12 a las 18 h', 'Ese mismo día sorteamos en vivo.'],
+                ['Tenés tiempo hasta el lunes 21/12 a las 9 h', 'Esa misma mañana sorteamos en vivo.'],
               ]} />
             </article>
             <article className="nv-card nv-card--green">
@@ -270,7 +270,7 @@ function Navidad({ go }) {
                 ['Decorá tu local y subí una historia', `Con una foto o video original, etiquetando a @${IG}.`],
                 ['Mandanos un mensaje directo', 'Con el nombre del comercio, la localidad, la foto o el video y tu permiso para republicarlo.'],
                 ['Te sumamos a la destacada NAVIDAD 2026', 'Republicamos cada participación válida apenas llega.'],
-                ['Se vota con el corazón hasta el 23/12 a las 18 h', 'Inscripciones hasta el 22/12 a las 18 h. Cuanto antes entres, más tiempo tenés para sumar votos.'],
+                ['Se vota con el corazón hasta el lunes 21/12 a las 9 h', 'Inscripciones hasta el domingo 20/12 a las 18 h. Cuanto antes entres, más tiempo tenés para sumar votos.'],
               ]} />
             </article>
           </div>
